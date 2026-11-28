@@ -203,7 +203,7 @@ const V = {
   wyrmwood:   ["Wyrmwood Public House", 30.254416, -95.841209, "Booth 225, upstairs"],
   tap:        ["The Tap (#162)", 30.256182, -95.840050],
   parade:     ["Grand Marche Parade start", 30.253539, -95.841399, "Route is the arrows on the map"],
-  ravenswood: ["Ravenswood Balcony", null, null, "Not on the official map"]
+  ravenswood: ["Ravenswood Balcony", 30.255635, -95.840123, "Balcony of Ravenswood Leather, booth 326"]
 };
 // [show, venue, "times", options]. Times are as posted; 9–11 are AM, 12–8 are PM.
 const S = [
@@ -738,7 +738,7 @@ function renderShops(panel) {
       const r = el("div", "row"); r.style.gridTemplateColumns = "1fr";
       const w = el("div", "who"); w.append(el("b", null, s[0]));
       const d = distLL(s[4], s[5]);
-      w.append(el("span", null, boothText(s[1]) + (s[2] ? " · " + s[2] : "") + (d != null ? " · " + walk(d) : "")));
+      w.append(el("span", null, boothText(s[1]) + (s[4] == null ? " (no pin on the map)" : "") + (s[2] ? " · " + s[2] : "") + (d != null ? " · " + walk(d) : "")));
       if (s[3]) w.append(el("small", "desc", s[3]));
       const ml = menuLine(s, s[3] ? 0 : 5); if (ml) w.append(ml);
       r.append(w);
